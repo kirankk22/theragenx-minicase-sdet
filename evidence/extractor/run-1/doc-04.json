@@ -58,6 +58,74 @@
     },
     "score": 1.0,
     "denominator": 5,
+    "per_field": {
+      "receipt_date": {
+        "counts": {
+          "correct": 1,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 1,
+        "score": 1.0
+      },
+      "reporter_type": {
+        "counts": {
+          "correct": 1,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 1,
+        "score": 1.0
+      },
+      "patient_age": {
+        "counts": {
+          "correct": 0,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 1
+        },
+        "denominator": 0,
+        "score": null
+      },
+      "term": {
+        "counts": {
+          "correct": 1,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 1,
+        "score": 1.0
+      },
+      "serious": {
+        "counts": {
+          "correct": 1,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 1,
+        "score": 1.0
+      },
+      "onset_date": {
+        "counts": {
+          "correct": 1,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 1,
+        "score": 1.0
+      }
+    },
     "high_confidence_issues": []
   }
 }

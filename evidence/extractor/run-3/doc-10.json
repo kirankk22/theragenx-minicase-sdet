@@ -57,20 +57,6 @@
         },
         {
           "term": {
-            "value": "Fever",
-            "confidence": "High"
-          },
-          "serious": {
-            "value": false,
-            "confidence": "High"
-          },
-          "onset_date": {
-            "value": "2026-03-01",
-            "confidence": "High"
-          }
-        },
-        {
-          "term": {
             "value": "Low blood pressure",
             "confidence": "High"
           },
@@ -80,6 +66,20 @@
           },
           "onset_date": {
             "value": "2026-03-02",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
+            "value": "Fever",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-03-01",
             "confidence": "High"
           }
         }
@@ -96,6 +96,74 @@
     },
     "score": 1.0,
     "denominator": 12,
+    "per_field": {
+      "receipt_date": {
+        "counts": {
+          "correct": 1,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 1,
+        "score": 1.0
+      },
+      "reporter_type": {
+        "counts": {
+          "correct": 1,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 1,
+        "score": 1.0
+      },
+      "patient_age": {
+        "counts": {
+          "correct": 1,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 1,
+        "score": 1.0
+      },
+      "term": {
+        "counts": {
+          "correct": 3,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 3,
+        "score": 1.0
+      },
+      "serious": {
+        "counts": {
+          "correct": 3,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 3,
+        "score": 1.0
+      },
+      "onset_date": {
+        "counts": {
+          "correct": 3,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 3,
+        "score": 1.0
+      }
+    },
     "high_confidence_issues": []
   }
 }

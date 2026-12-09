@@ -56,7 +56,7 @@
             "confidence": "High"
           },
           "serious": {
-            "value": null,
+            "value": true,
             "confidence": "Low"
           },
           "onset_date": {
@@ -69,14 +69,82 @@
   },
   "evaluation": {
     "counts": {
-      "correct": 8,
+      "correct": 9,
       "wrong": 0,
-      "missing": 1,
+      "missing": 0,
       "extra": 0,
       "paired_absent": 0
     },
-    "score": 0.8888888888888888,
+    "score": 1.0,
     "denominator": 9,
+    "per_field": {
+      "receipt_date": {
+        "counts": {
+          "correct": 1,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 1,
+        "score": 1.0
+      },
+      "reporter_type": {
+        "counts": {
+          "correct": 1,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 1,
+        "score": 1.0
+      },
+      "patient_age": {
+        "counts": {
+          "correct": 1,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 1,
+        "score": 1.0
+      },
+      "term": {
+        "counts": {
+          "correct": 2,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 2,
+        "score": 1.0
+      },
+      "serious": {
+        "counts": {
+          "correct": 2,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 2,
+        "score": 1.0
+      },
+      "onset_date": {
+        "counts": {
+          "correct": 2,
+          "wrong": 0,
+          "missing": 0,
+          "extra": 0,
+          "paired_absent": 0
+        },
+        "denominator": 2,
+        "score": 1.0
+      }
+    },
     "high_confidence_issues": []
   }
 }

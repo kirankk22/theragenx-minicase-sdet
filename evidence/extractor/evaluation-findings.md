@@ -1,12 +1,15 @@
+
 # Extractor Evaluation Findings
 
 ## Method
+
 - Evaluated all 10 supplied reports.
 - Executed 3 independent runs per report.
-- Total: 30 calls to the real /extract API endpoint.
+- Total: 30 calls to the real `/extract` API endpoint.
 - Used the isolated runner and temporary SQLite database.
 - Events matched one-to-one using normalized terms.
 - Case and whitespace normalized; punctuation preserved.
+- Strict type comparison used so that Boolean values are not treated as integers.
 - False, zero, null and paired-absent values retained.
 - Extractor implementation treated as fixed.
 
@@ -16,19 +19,34 @@
 |---|---:|---:|---:|---:|---:|---:|
 | 1 | 82 | 3 | 1 | 0 | 1 | 95.35% |
 | 2 | 81 | 3 | 2 | 0 | 1 | 94.19% |
-| 3 | 82 | 3 | 1 | 0 | 1 | 95.35% |
+| 3 | 81 | 3 | 2 | 0 | 1 | 94.19% |
 
-Aggregate:
-- Correct: 245
+### Aggregate Results
+
+- Correct: 244
 - Wrong: 9
-- Missing: 4
+- Missing: 5
 - Extra: 0
 - Paired absent: 3
 - Scored denominator: 258
-- Aggregate score: 94.96%
-- Observed run range: 94.19%–95.35%
+- Pooled score: **94.57%**
+- Observed run range: **94.19%–95.35%**
+- Total API calls: 30
 
-## High-confidence wrong predictions
+The pooled score is calculated across all three runs, excluding paired-absent values.
+
+## Per-field Evaluation
+
+| Field | Correct | Wrong | Missing | Paired absent | Denominator | Score |
+|---|---:|---:|---:|---:|---:|---:|
+| receipt_date | 30 | 0 | 0 | 0 | 30 | 100.00% |
+| reporter_type | 30 | 0 | 0 | 0 | 30 | 100.00% |
+| patient_age | 24 | 3 | 0 | 3 | 27 | 88.89% |
+| term | 57 | 0 | 0 | 0 | 57 | 100.00% |
+| serious | 52 | 0 | 5 | 0 | 57 | 91.23% |
+| onset_date | 51 | 6 | 0 | 0 | 57 | 89.47% |
+
+## High-confidence Wrong Predictions
 
 | Report | Field | Expected | Predicted | Confidence |
 |---|---|---|---|---|
@@ -36,31 +54,48 @@ Aggregate:
 | doc-08 | Muscle pain onset_date | 2026-06-05 | 2026-05-06 | High |
 | doc-09 | patient_age | 0 | 8 | High |
 
-These three errors recurred in all three runs.
+These three errors recurred in all three runs, producing nine high-confidence wrong predictions in aggregate.
 
-## Missing values
+This demonstrates that high confidence is not a guarantee of correctness.
+
+## Missing Values
 
 | Report | Field | Expected | Predicted | Confidence | Runs |
 |---|---|---|---|---|---|
 | doc-03 | Shortness of breath serious | true | null | Low | 1, 2 and 3 |
-| doc-07 | Fall with hip fracture serious | true | null | Low | 2 |
+| doc-07 | Fall with hip fracture serious | true | null | Low | 2 and 3 |
+
+The aggregate evaluation recorded five missing seriousness values.
 
 Reporter type was correct but marked Low confidence in doc-03 and doc-07.
 
-## Paired-absent behavior
+## Paired-absent Behavior
 
-doc-04 has patient_age null in both expected and extracted data. These values were counted separately as paired absent and excluded from the score denominator.
+doc-04 has `patient_age` null in both expected and extracted data in each run.
 
-## Confidence threshold and trade-off
+These three paired-absent comparisons were counted separately and excluded from the scored denominator.
 
-Low-confidence predictions should be routed for human review. This flags the missing seriousness values and low-confidence reporter-type predictions.
+## Confidence Threshold and Trade-off
 
-A High-confidence-only policy is insufficient: doc-05, doc-08 and doc-09 contain incorrect High-confidence predictions. Confidence must not be treated as a guarantee of correctness.
+The proposed release threshold is **94% pooled accuracy** across the three runs.
+
+- Observed pooled score: 94.57%.
+- Release threshold: 94.00%.
+- Release gate: PASSED.
+
+Low-confidence predictions should be routed for human review. This includes the missing seriousness values and low-confidence reporter-type predictions.
+
+A High-confidence-only policy is insufficient: doc-05, doc-08 and doc-09 contain incorrect High-confidence predictions.
+
+The release gate passing does not mean all fields are equally reliable. Patient age and onset date remain weaker fields and warrant targeted validation and additional regression coverage.
 
 ## Evidence
 
-- run-1-summary.json
-- run-2-summary.json
-- run-3-summary.json
-- overall-summary.json
-- run-1/, run-2/ and run-3/ per-report JSON files
+- `run-1-summary.json`
+- `run-2-summary.json`
+- `run-3-summary.json`
+- `overall-summary.json`
+- Per-report JSON outputs under the three run directories.
+- Scoring tests under `tests/evaluation/`.
+
+The original extractor implementation was not modified.

@@ -2,14 +2,96 @@
   "total_api_calls": 30,
   "runs_completed": 3,
   "reports_per_run": 10,
+  "overall_counts": {
+    "correct": 244,
+    "wrong": 9,
+    "missing": 5,
+    "extra": 0,
+    "paired_absent": 3
+  },
+  "overall_denominator": 258,
+  "overall_score": 0.9457364341085271,
+  "per_field": {
+    "receipt_date": {
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "paired_absent": 0
+      },
+      "denominator": 30,
+      "score": 1.0
+    },
+    "reporter_type": {
+      "counts": {
+        "correct": 30,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "paired_absent": 0
+      },
+      "denominator": 30,
+      "score": 1.0
+    },
+    "patient_age": {
+      "counts": {
+        "correct": 24,
+        "wrong": 3,
+        "missing": 0,
+        "extra": 0,
+        "paired_absent": 3
+      },
+      "denominator": 27,
+      "score": 0.8888888888888888
+    },
+    "term": {
+      "counts": {
+        "correct": 57,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "paired_absent": 0
+      },
+      "denominator": 57,
+      "score": 1.0
+    },
+    "serious": {
+      "counts": {
+        "correct": 52,
+        "wrong": 0,
+        "missing": 5,
+        "extra": 0,
+        "paired_absent": 0
+      },
+      "denominator": 57,
+      "score": 0.9122807017543859
+    },
+    "onset_date": {
+      "counts": {
+        "correct": 51,
+        "wrong": 6,
+        "missing": 0,
+        "extra": 0,
+        "paired_absent": 0
+      },
+      "denominator": 57,
+      "score": 0.8947368421052632
+    }
+  },
   "run_scores": {
     "run-1": 0.9534883720930233,
     "run-2": 0.9418604651162791,
-    "run-3": 0.9534883720930233
+    "run-3": 0.9418604651162791
   },
   "observed_score_range": {
     "minimum": 0.9418604651162791,
     "maximum": 0.9534883720930233
+  },
+  "release_threshold": 0.94,
+  "release_gate": {
+    "passed": true,
+    "basis": "Pooled score across all three runs and 30 API calls"
   },
   "run_summaries": [
     "run-1-summary.json",

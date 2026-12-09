@@ -14,14 +14,82 @@
     "doc-10"
   ],
   "counts": {
-    "correct": 82,
+    "correct": 81,
     "wrong": 3,
-    "missing": 1,
+    "missing": 2,
     "extra": 0,
     "paired_absent": 1
   },
   "denominator": 86,
-  "score": 0.9534883720930233,
+  "score": 0.9418604651162791,
+  "per_field": {
+    "receipt_date": {
+      "counts": {
+        "correct": 10,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "paired_absent": 0
+      },
+      "denominator": 10,
+      "score": 1.0
+    },
+    "reporter_type": {
+      "counts": {
+        "correct": 10,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "paired_absent": 0
+      },
+      "denominator": 10,
+      "score": 1.0
+    },
+    "patient_age": {
+      "counts": {
+        "correct": 8,
+        "wrong": 1,
+        "missing": 0,
+        "extra": 0,
+        "paired_absent": 1
+      },
+      "denominator": 9,
+      "score": 0.8888888888888888
+    },
+    "term": {
+      "counts": {
+        "correct": 19,
+        "wrong": 0,
+        "missing": 0,
+        "extra": 0,
+        "paired_absent": 0
+      },
+      "denominator": 19,
+      "score": 1.0
+    },
+    "serious": {
+      "counts": {
+        "correct": 17,
+        "wrong": 0,
+        "missing": 2,
+        "extra": 0,
+        "paired_absent": 0
+      },
+      "denominator": 19,
+      "score": 0.8947368421052632
+    },
+    "onset_date": {
+      "counts": {
+        "correct": 17,
+        "wrong": 2,
+        "missing": 0,
+        "extra": 0,
+        "paired_absent": 0
+      },
+      "denominator": 19,
+      "score": 0.8947368421052632
+    }
+  },
   "report_scores": {
     "doc-01": {
       "score": 1.0,
@@ -32,6 +100,74 @@
         "missing": 0,
         "extra": 0,
         "paired_absent": 0
+      },
+      "per_field": {
+        "receipt_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "reporter_type": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "patient_age": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "term": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        },
+        "serious": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        },
+        "onset_date": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        }
       }
     },
     "doc-02": {
@@ -43,6 +179,74 @@
         "missing": 0,
         "extra": 0,
         "paired_absent": 0
+      },
+      "per_field": {
+        "receipt_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "reporter_type": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "patient_age": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "term": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        },
+        "serious": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        },
+        "onset_date": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        }
       }
     },
     "doc-03": {
@@ -54,6 +258,74 @@
         "missing": 1,
         "extra": 0,
         "paired_absent": 0
+      },
+      "per_field": {
+        "receipt_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "reporter_type": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "patient_age": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "term": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        },
+        "serious": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 1,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 0.5
+        },
+        "onset_date": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        }
       }
     },
     "doc-04": {
@@ -65,6 +337,74 @@
         "missing": 0,
         "extra": 0,
         "paired_absent": 1
+      },
+      "per_field": {
+        "receipt_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "reporter_type": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "patient_age": {
+          "counts": {
+            "correct": 0,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 1
+          },
+          "denominator": 0,
+          "score": null
+        },
+        "term": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "serious": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "onset_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        }
       }
     },
     "doc-05": {
@@ -76,6 +416,74 @@
         "missing": 0,
         "extra": 0,
         "paired_absent": 0
+      },
+      "per_field": {
+        "receipt_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "reporter_type": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "patient_age": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "term": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        },
+        "serious": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        },
+        "onset_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 1,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 0.5
+        }
       }
     },
     "doc-06": {
@@ -87,17 +495,153 @@
         "missing": 0,
         "extra": 0,
         "paired_absent": 0
+      },
+      "per_field": {
+        "receipt_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "reporter_type": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "patient_age": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "term": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "serious": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "onset_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        }
       }
     },
     "doc-07": {
-      "score": 1.0,
+      "score": 0.8888888888888888,
       "denominator": 9,
       "counts": {
-        "correct": 9,
+        "correct": 8,
         "wrong": 0,
-        "missing": 0,
+        "missing": 1,
         "extra": 0,
         "paired_absent": 0
+      },
+      "per_field": {
+        "receipt_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "reporter_type": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "patient_age": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "term": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        },
+        "serious": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 1,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 0.5
+        },
+        "onset_date": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        }
       }
     },
     "doc-08": {
@@ -109,6 +653,74 @@
         "missing": 0,
         "extra": 0,
         "paired_absent": 0
+      },
+      "per_field": {
+        "receipt_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "reporter_type": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "patient_age": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "term": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        },
+        "serious": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        },
+        "onset_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 1,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 0.5
+        }
       }
     },
     "doc-09": {
@@ -120,6 +732,74 @@
         "missing": 0,
         "extra": 0,
         "paired_absent": 0
+      },
+      "per_field": {
+        "receipt_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "reporter_type": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "patient_age": {
+          "counts": {
+            "correct": 0,
+            "wrong": 1,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 0.0
+        },
+        "term": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        },
+        "serious": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        },
+        "onset_date": {
+          "counts": {
+            "correct": 2,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 2,
+          "score": 1.0
+        }
       }
     },
     "doc-10": {
@@ -131,6 +811,74 @@
         "missing": 0,
         "extra": 0,
         "paired_absent": 0
+      },
+      "per_field": {
+        "receipt_date": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "reporter_type": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "patient_age": {
+          "counts": {
+            "correct": 1,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 1,
+          "score": 1.0
+        },
+        "term": {
+          "counts": {
+            "correct": 3,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 3,
+          "score": 1.0
+        },
+        "serious": {
+          "counts": {
+            "correct": 3,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 3,
+          "score": 1.0
+        },
+        "onset_date": {
+          "counts": {
+            "correct": 3,
+            "wrong": 0,
+            "missing": 0,
+            "extra": 0,
+            "paired_absent": 0
+          },
+          "denominator": 3,
+          "score": 1.0
+        }
       }
     }
   },
