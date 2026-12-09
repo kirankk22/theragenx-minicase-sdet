@@ -1,0 +1,90 @@
+{
+  "run": 1,
+  "report": "doc-08",
+  "http_status": 200,
+  "expected": {
+    "document": "doc-08.txt",
+    "receipt_date": "2026-06-25",
+    "reporter_type": 2,
+    "patient_age": 59,
+    "events": [
+      {
+        "term": "Muscle pain",
+        "serious": false,
+        "onset_date": "2026-06-05"
+      },
+      {
+        "term": "Dark urine",
+        "serious": true,
+        "onset_date": "2026-06-20"
+      }
+    ]
+  },
+  "extraction": {
+    "fields": {
+      "receipt_date": {
+        "value": "2026-06-25",
+        "confidence": "Low"
+      },
+      "reporter_type": {
+        "value": 2,
+        "label": "Pharmacist",
+        "confidence": "High"
+      },
+      "patient_age": {
+        "value": 59,
+        "confidence": "High"
+      },
+      "events": [
+        {
+          "term": {
+            "value": "Muscle pain",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-05-06",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
+            "value": "Dark urine",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": true,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-06-20",
+            "confidence": "Low"
+          }
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "counts": {
+      "correct": 8,
+      "wrong": 1,
+      "missing": 0,
+      "extra": 0,
+      "paired_absent": 0
+    },
+    "score": 0.8888888888888888,
+    "denominator": 9,
+    "high_confidence_issues": [
+      {
+        "type": "wrong",
+        "field": "events[Muscle pain].onset_date",
+        "expected": "2026-06-05",
+        "predicted": "2026-05-06",
+        "confidence": "High"
+      }
+    ]
+  }
+}

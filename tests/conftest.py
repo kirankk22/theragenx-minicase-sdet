@@ -1,3 +1,4 @@
+import os
 
 import pytest
 
@@ -6,7 +7,7 @@ from tests.support.api_client import APIClient
 
 @pytest.fixture(scope="session")
 def base_url():
-    return "http://127.0.0.1:8000"
+    return os.environ.get("MINICASE_BASE_URL", "http://127.0.0.1:8000")
 
 
 @pytest.fixture

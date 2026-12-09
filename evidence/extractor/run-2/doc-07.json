@@ -1,0 +1,82 @@
+{
+  "run": 2,
+  "report": "doc-07",
+  "http_status": 200,
+  "expected": {
+    "document": "doc-07.txt",
+    "receipt_date": "2026-04-15",
+    "reporter_type": 1,
+    "patient_age": 80,
+    "events": [
+      {
+        "term": "Fall with hip fracture",
+        "serious": true,
+        "onset_date": "2026-04-10"
+      },
+      {
+        "term": "Confusion",
+        "serious": false,
+        "onset_date": "2026-04-09"
+      }
+    ]
+  },
+  "extraction": {
+    "fields": {
+      "receipt_date": {
+        "value": "2026-04-15",
+        "confidence": "High"
+      },
+      "reporter_type": {
+        "value": 1,
+        "label": "Physician",
+        "confidence": "Low"
+      },
+      "patient_age": {
+        "value": 80,
+        "confidence": "High"
+      },
+      "events": [
+        {
+          "term": {
+            "value": "Confusion",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-04-09",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
+            "value": "Fall with hip fracture",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": null,
+            "confidence": "Low"
+          },
+          "onset_date": {
+            "value": "2026-04-10",
+            "confidence": "High"
+          }
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "counts": {
+      "correct": 8,
+      "wrong": 0,
+      "missing": 1,
+      "extra": 0,
+      "paired_absent": 0
+    },
+    "score": 0.8888888888888888,
+    "denominator": 9,
+    "high_confidence_issues": []
+  }
+}

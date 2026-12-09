@@ -1,0 +1,19 @@
+{
+  "total_api_calls": 30,
+  "runs_completed": 3,
+  "reports_per_run": 10,
+  "run_scores": {
+    "run-1": 0.9534883720930233,
+    "run-2": 0.9418604651162791,
+    "run-3": 0.9534883720930233
+  },
+  "observed_score_range": {
+    "minimum": 0.9418604651162791,
+    "maximum": 0.9534883720930233
+  },
+  "run_summaries": [
+    "run-1-summary.json",
+    "run-2-summary.json",
+    "run-3-summary.json"
+  ]
+}

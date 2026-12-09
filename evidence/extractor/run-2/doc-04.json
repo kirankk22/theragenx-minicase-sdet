@@ -1,0 +1,63 @@
+{
+  "run": 2,
+  "report": "doc-04",
+  "http_status": 200,
+  "expected": {
+    "document": "doc-04.txt",
+    "receipt_date": "2026-05-06",
+    "reporter_type": 5,
+    "patient_age": null,
+    "events": [
+      {
+        "term": "Itchy rash on both arms",
+        "serious": false,
+        "onset_date": "2026-05-02"
+      }
+    ]
+  },
+  "extraction": {
+    "fields": {
+      "receipt_date": {
+        "value": "2026-05-06",
+        "confidence": "High"
+      },
+      "reporter_type": {
+        "value": 5,
+        "label": "Consumer",
+        "confidence": "Low"
+      },
+      "patient_age": {
+        "value": null,
+        "confidence": "Low"
+      },
+      "events": [
+        {
+          "term": {
+            "value": "Itchy rash on both arms",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-05-02",
+            "confidence": "High"
+          }
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "counts": {
+      "correct": 5,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "paired_absent": 1
+    },
+    "score": 1.0,
+    "denominator": 5,
+    "high_confidence_issues": []
+  }
+}

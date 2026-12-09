@@ -1,0 +1,63 @@
+{
+  "run": 3,
+  "report": "doc-06",
+  "http_status": 200,
+  "expected": {
+    "document": "doc-06.txt",
+    "receipt_date": "2026-06-01",
+    "reporter_type": 4,
+    "patient_age": 38,
+    "events": [
+      {
+        "term": "Severe allergic reaction (anaphylaxis)",
+        "serious": true,
+        "onset_date": "2026-01-20"
+      }
+    ]
+  },
+  "extraction": {
+    "fields": {
+      "receipt_date": {
+        "value": "2026-06-01",
+        "confidence": "High"
+      },
+      "reporter_type": {
+        "value": 4,
+        "label": "Lawyer",
+        "confidence": "High"
+      },
+      "patient_age": {
+        "value": 38,
+        "confidence": "High"
+      },
+      "events": [
+        {
+          "term": {
+            "value": "Severe allergic reaction (anaphylaxis)",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": true,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-01-20",
+            "confidence": "High"
+          }
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "counts": {
+      "correct": 6,
+      "wrong": 0,
+      "missing": 0,
+      "extra": 0,
+      "paired_absent": 0
+    },
+    "score": 1.0,
+    "denominator": 6,
+    "high_confidence_issues": []
+  }
+}
