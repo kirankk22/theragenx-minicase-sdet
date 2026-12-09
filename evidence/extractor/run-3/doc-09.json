@@ -38,20 +38,6 @@
       "events": [
         {
           "term": {
-            "value": "High fever",
-            "confidence": "High"
-          },
-          "serious": {
-            "value": false,
-            "confidence": "High"
-          },
-          "onset_date": {
-            "value": "2026-07-01",
-            "confidence": "High"
-          }
-        },
-        {
-          "term": {
             "value": "Febrile convulsion",
             "confidence": "High"
           },
@@ -61,6 +47,20 @@
           },
           "onset_date": {
             "value": "2026-07-02",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
+            "value": "High fever",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": false,
+            "confidence": "High"
+          },
+          "onset_date": {
+            "value": "2026-07-01",
             "confidence": "High"
           }
         }

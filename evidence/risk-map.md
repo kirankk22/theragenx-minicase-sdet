@@ -35,12 +35,12 @@ The following are the four highest risks identified through API tests, browser w
 - Requirement: Extracted event fields must preserve expected Boolean values, including true and false, and missing values must be counted.
 - Test ID: `test_high_confidence_wrong_event_date_and_missing_seriousness`
 - Test level: Evaluation / scoring test, supported by real API extractor evaluation.
-- Evidence: `evidence/extractor/run-1-summary.json`, `run-2-summary.json`, `run-3-summary.json`.
+- Evidence: `evidence/extractor/run-1-summary.json`, `run-2-summary.json`, `run-3-summary.json`, and per-report JSON evidence.
 - Risk level: High.
-- Observed result: The latest three-run evaluation recorded one missing `serious` prediction across 57 scored comparisons. The latest aggregate summary does not identify the report associated with this missing value.
+- Observed result: The latest three-run evaluation recorded four missing `serious` predictions across 57 scored comparisons. All four occurred in the `serious` field.
 - Impact: Serious events may be represented without their seriousness flag.
 - Automated assertion coverage: The scoring test covers missing event-field values and their scoring treatment.
-- Regression result: The scoring test passed. The real evaluation recorded one missing seriousness value.
+- Regression result: The scoring test passed. The real evaluation recorded four missing seriousness values.
 - Remaining gap: Missing seriousness values need a clear review policy.
 - Next assertion: Add a policy test requiring human review when an expected serious event has a missing seriousness prediction.
 
@@ -89,16 +89,31 @@ Observed result: **15 passed, 0 failed**.
 
 The latest completed evaluation recorded:
 
-- Run 1: 96.51%.
-- Run 2: 95.35%.
-- Run 3: 96.51%.
-- Observed range: 95.35%–96.51%.
-- Pooled overall score: 96.12%.
-- Counts: 248 correct, 9 wrong, 1 missing and 0 extra.
-- Paired absent values: 3.
+| Run | Correct | Wrong | Missing | Extra | Paired absent | Score |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 83 | 3 | 0 | 0 | 1 | 96.51% |
+| 2 | 81 | 3 | 2 | 0 | 1 | 94.19% |
+| 3 | 81 | 3 | 2 | 0 | 1 | 94.19% |
+
+Aggregate results:
+
+- Correct: 245.
+- Wrong: 9.
+- Missing: 4.
+- Extra: 0.
+- Paired absent: 3.
 - Scored denominator: 258.
+- Pooled overall score: **94.96%**.
+- Observed range: **94.19%–96.51%**.
+- Total API calls: 30.
 - Proposed release threshold: 94%.
 - Release gate: Passed.
+
+The pooled score excludes paired-absent comparisons.
+
+The four missing predictions were all in the `serious` field. Three recurring High-confidence errors were observed: doc-05 onset date, doc-08 onset date and doc-09 patient age. Each recurred in all three runs.
+
+The release gate passing does not eliminate the High-confidence prediction risks described above or mean that all fields are equally reliable.
 
 The evaluation status manifest confirms:
 - Status: completed.
@@ -106,8 +121,6 @@ The evaluation status manifest confirms:
 - Runs completed: 3/3.
 - Release gate: passed.
 - Error: null.
-
-The release gate passing does not eliminate the High-confidence prediction risks described above.
 
 ## Defect Reproduction and Fix Evidence
 

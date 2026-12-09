@@ -1,3 +1,4 @@
+
 # MiniCase — SDET Automation Assessment
 
 ## Project Overview
@@ -108,8 +109,6 @@ The script:
 
 The existing default database is not used by this runner.
 
-The latest local execution completed successfully, including all automated checks and the three-run extractor evaluation.
-
 ### Run the Automated Test Suite Separately
 
 Start the application on port 8000 in another terminal, then execute:
@@ -119,9 +118,11 @@ python -m pytest tests/api tests/ui tests/evaluation -v \
   --junitxml=evidence/pytest-results.xml
 ```
 
-Latest verified regression result:
+Latest saved JUnit result:
 
-**15 passed, 0 failed.**
+**15 passed, 0 failed, 0 skipped.**
+
+See [`evidence/pytest-results.xml`](evidence/pytest-results.xml).
 
 ### Run Extractor Evaluation Separately
 
@@ -133,7 +134,7 @@ python -m tests.evaluation.evaluate_extractor
 
 This evaluates all ten reports across three runs, for 30 real API calls.
 
-Do not confuse the scoring unit tests with the extractor evaluation. Scoring tests use controlled input data; the three-run evaluation calls the actual extractor endpoint.
+Scoring unit tests use controlled input data. The three-run evaluation calls the actual extractor endpoint.
 
 ## Automated Test Coverage
 
@@ -181,7 +182,7 @@ Baseline evidence:
 
 - Untouched starter commit: `f281af2`.
 - Automated baseline regression assertion failed because the API returned HTTP 201.
-- The same assertion passed against the fixed application, which returned HTTP 422.
+- The corresponding assertion passed against the fixed application, which returned HTTP 422.
 
 ### Defect 2 — Combined Scalar and Event Updates
 
@@ -190,11 +191,11 @@ The original event-update SQL branch did not persist `patient_age` when a scalar
 Fix:
 
 - Added `patient_age` to the SQL update statement and parameters.
-- Verified the combined update through the API, SQLite and browser reload.
+- Verified the combined update through the API and browser reload.
 
 Detailed reproduction and regression evidence:
 
-`evidence/defect-evidence.md`
+[`evidence/defect-evidence.md`](evidence/defect-evidence.md)
 
 ## Extractor Evaluation Results
 
@@ -215,34 +216,166 @@ Detailed reproduction and regression evidence:
 | Run | Correct | Wrong | Missing | Extra | Paired absent | Score |
 |---|---:|---:|---:|---:|---:|---:|
 | 1 | 83 | 3 | 0 | 0 | 1 | 96.51% |
-| 2 | 82 | 3 | 1 | 0 | 1 | 95.35% |
-| 3 | 83 | 3 | 0 | 0 | 1 | 96.51% |
+| 2 | 81 | 3 | 2 | 0 | 1 | 94.19% |
+| 3 | 81 | 3 | 2 | 0 | 1 | 94.19% |
 
 ### Aggregate Results
 
-- Correct: 248
+- Correct: 245
 - Wrong: 9
-- Missing: 1
+- Missing: 4
 - Extra: 0
 - Paired absent: 3
 - Scored denominator: 258
-- Aggregate score: **96.12%**
-- Observed run range: **95.35%–96.51%**
+- Pooled score: **94.96%**
+- Observed run range: **94.19%–96.51%**
 - Total API calls: 30
 
 The pooled score excludes paired-absent comparisons.
 
 ### Per-Field Results
 
-| Field | Correct | Wrong | Missing | Denominator | Score |
-|---|---:|---:|---:|---:|---:|
-| receipt_date | 30 | 0 | 0 | 30 | 100.00% |
-| reporter_type | 30 | 0 | 0 | 30 | 100.00% |
-| patient_age | 24 | 3 | 0 | 27 | 88.89% |
-| term | 57 | 0 | 0 | 57 | 100.00% |
-| serious | 56 | 0 | 1 | 57 | 98.25% |
-| onset_date | 51 | 6 | 0 | 57 | 89.47% |
+| Field | Correct | Wrong | Missing | Extra | Paired absent | Denominator | Score |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| receipt_date | 30 | 0 | 0 | 0 | 0 | 30 | 100.00% |
+| reporter_type | 30 | 0 | 0 | 0 | 0 | 30 | 100.00% |
+| patient_age | 24 | 3 | 0 | 0 | 3 | 27 | 88.89% |
+| term | 57 | 0 | 0 | 0 | 0 | 57 | 100.00% |
+| serious | 53 | 0 | 4 | 0 | 0 | 57 | 92.98% |
+| onset_date | 51 | 6 | 0 | 0 | 0 | 57 | 89.47% |
 
 ### High-Confidence Wrong Predictions
 
 Three recurring High-confidence errors were identified:
+
+| Report | Field | Expected | Predicted | Confidence |
+|---|---|---|---|---|
+| doc-05 | Hepatic enzyme increased — onset date | 2026-02-03 | 2026-03-02 | High |
+| doc-08 | Muscle pain — onset date | 2026-06-05 | 2026-05-06 | High |
+| doc-09 | Patient age | 0 | 8 | High |
+
+The onset-date errors demonstrate that a High confidence label does not guarantee correctness. The patient-age error also shows why zero must be treated as a valid value rather than as missing data.
+
+Four missing seriousness values were observed in the latest three-run evaluation. The per-report evaluation JSON contains the detailed evidence.
+
+### Evaluation Threshold and Interpretation
+
+The configured release threshold was 94%.
+
+The pooled score of 94.96% exceeded this threshold. However, the repeated High-confidence errors are material findings and should not be hidden by the aggregate score.
+
+A High-confidence-only review policy would not catch these observed errors. A production workflow should include appropriate validation and human review for consequential extracted values.
+
+### Evaluation Evidence
+
+- [Overall evaluation summary](evidence/extractor/overall-summary.json)
+- [Evaluation status](evidence/extractor/evaluation-status.json)
+- [Run 1 summary](evidence/extractor/run-1-summary.json)
+- [Run 2 summary](evidence/extractor/run-2-summary.json)
+- [Run 3 summary](evidence/extractor/run-3-summary.json)
+- [Detailed evaluation findings](evidence/extractor/evaluation-findings.md)
+
+Per-report JSON evidence is available under:
+
+- `evidence/extractor/run-1/`
+- `evidence/extractor/run-2/`
+- `evidence/extractor/run-3/`
+
+## Risk Map and Regression Coverage
+
+The four highest-priority observed risks and their corresponding regression tests are documented in:
+
+[`evidence/risk-map.md`](evidence/risk-map.md)
+
+The risks cover:
+
+1. High-confidence incorrect event onset dates.
+2. Incorrect extraction of patient age zero.
+3. Missing seriousness values.
+4. Scalar and event changes not persisting together.
+
+The saved JUnit report records 15 passed tests and zero failures or skips. The risk map connects the identified risks to the relevant automated assertions and records remaining gaps.
+
+## SQLite Persistence Verification
+
+A read-only SQLite inspection was performed against the fixed application's database.
+
+The stored case ID and patient age were compared with a fresh API response. The inspected record was `MC-0001`, with patient age `55`.
+
+Detailed evidence: [`evidence/sqlite-persistence-evidence.md`](evidence/sqlite-persistence-evidence.md)
+
+The browser workflow also verifies persistence through a fresh API read and page reload.
+
+## Assumptions and Limitations
+
+- The supplied `openapi.yaml` is treated as the API contract.
+- The supplied `catalog.json` is treated as the source of valid catalog values.
+- The original report documents, expected JSON files and extractor implementation are treated as fixed assessment inputs.
+- Event comparison uses normalized event terms for one-to-one matching, irrespective of event order.
+- Punctuation is preserved during event matching.
+- Paired-absent values are excluded from the scored denominator and reported separately.
+- The evaluation covers the ten supplied reports and three runs; it is not a claim of production-scale extractor accuracy.
+- The configured 94% threshold is an assessment evaluation threshold, not a validated clinical safety threshold.
+- The automated suite uses an isolated temporary SQLite database. The read-only database inspection is a separate manual verification.
+
+## CI and Reproducibility
+
+The GitHub Actions workflow is configured to run on pushes and pull requests.
+
+It installs the Python dependencies and Playwright Chromium, then executes:
+
+```bash
+./scripts/run_checks.sh
+```
+
+The workflow uploads test and evaluation evidence, including JUnit results, extractor summaries, runner logs, risk map and defect evidence.
+
+Repository:
+
+https://github.com/kirankk22/theragenx-minicase-sdet
+
+A successful CI run is available here:
+
+[GitHub Actions run](https://github.com/kirankk22/theragenx-minicase-sdet/actions/runs/48264291687)
+
+## Original Starter Integrity
+
+The original starter ZIP was inventoried and compared with the working project.
+
+The following supplied assessment inputs were verified unchanged:
+
+- `app/minicase/extractor.py`
+- `catalog.json`
+- `openapi.yaml`
+- All ten files under `documents/`
+- All ten files under `expected/`
+
+Other application and browser files were compared against the starter. The intentional application changes are limited to the case-creation validation and scalar/event update behaviour. Additional dependency and ignore-file changes support schema validation and local development hygiene.
+
+## AI Assistance Disclosure
+
+AI assistance was used during parts of implementation, test development, debugging and documentation.
+
+The application changes, test executions, baseline defect reproduction, extractor API evaluations and evidence were independently checked against the supplied assessment materials and local execution results.
+
+## Reviewer Handoff
+
+- Repository: https://github.com/kirankk22/theragenx-minicase-sdet
+- Branch: `test-framework-setup`
+- Original submitted SHA: `713c640924fb3024181cc4827b6da9528ea64128`
+- Untouched starter baseline: `f281af2`
+- CI evidence: [GitHub Actions run](https://github.com/kirankk22/theragenx-minicase-sdet/actions/runs/48264291687)
+
+The final post-audit commit SHA should be recorded here after the remaining audit changes are committed and pushed.
+
+Reviewer access to the private repository should be confirmed before handoff. If repository access cannot be provided, use the requested ZIP fallback.
+
+### Remaining handoff details
+
+Before final submission, record:
+
+- Actual active assessment time.
+- Final pushed commit SHA.
+- Confirmed reviewer invitation/access.
+- Final CI run URL and result.
+- Any remaining known limitations.

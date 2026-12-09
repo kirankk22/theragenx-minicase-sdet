@@ -38,6 +38,20 @@
       "events": [
         {
           "term": {
+            "value": "Shortness of breath",
+            "confidence": "High"
+          },
+          "serious": {
+            "value": null,
+            "confidence": "Low"
+          },
+          "onset_date": {
+            "value": "2026-04-18",
+            "confidence": "High"
+          }
+        },
+        {
+          "term": {
             "value": "Ankle swelling",
             "confidence": "High"
           },
@@ -49,33 +63,19 @@
             "value": "2026-04-15",
             "confidence": "High"
           }
-        },
-        {
-          "term": {
-            "value": "Shortness of breath",
-            "confidence": "High"
-          },
-          "serious": {
-            "value": true,
-            "confidence": "Low"
-          },
-          "onset_date": {
-            "value": "2026-04-18",
-            "confidence": "High"
-          }
         }
       ]
     }
   },
   "evaluation": {
     "counts": {
-      "correct": 9,
+      "correct": 8,
       "wrong": 0,
-      "missing": 0,
+      "missing": 1,
       "extra": 0,
       "paired_absent": 0
     },
-    "score": 1.0,
+    "score": 0.8888888888888888,
     "denominator": 9,
     "per_field": {
       "receipt_date": {
@@ -124,14 +124,14 @@
       },
       "serious": {
         "counts": {
-          "correct": 2,
+          "correct": 1,
           "wrong": 0,
-          "missing": 0,
+          "missing": 1,
           "extra": 0,
           "paired_absent": 0
         },
         "denominator": 2,
-        "score": 1.0
+        "score": 0.5
       },
       "onset_date": {
         "counts": {

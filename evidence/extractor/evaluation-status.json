@@ -1,7 +1,7 @@
 {
   "status": "completed",
-  "started_at": "2026-12-09T12:40:30.009151+00:00",
-  "finished_at": "2026-12-09T12:40:30.069869+00:00",
+  "started_at": "2026-12-09T15:52:06.404188+00:00",
+  "finished_at": "2026-12-09T15:52:06.478623+00:00",
   "base_url": "http://127.0.0.1:8765",
   "total_runs": 3,
   "reports_per_run": 10,
@@ -14,7 +14,7 @@
   "release_threshold": 0.94,
   "release_gate": {
     "passed": true,
-    "score": 0.9612403100775194,
+    "score": 0.9496124031007752,
     "threshold": 0.94
   },
   "error": null

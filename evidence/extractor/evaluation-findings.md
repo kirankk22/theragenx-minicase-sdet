@@ -17,33 +17,33 @@
 | Run | Correct | Wrong | Missing | Extra | Paired absent | Score |
 |---|---:|---:|---:|---:|---:|---:|
 | 1 | 83 | 3 | 0 | 0 | 1 | 96.51% |
-| 2 | 82 | 3 | 1 | 0 | 1 | 95.35% |
-| 3 | 83 | 3 | 0 | 0 | 1 | 96.51% |
+| 2 | 81 | 3 | 2 | 0 | 1 | 94.19% |
+| 3 | 81 | 3 | 2 | 0 | 1 | 94.19% |
 
 ### Aggregate Results
 
-- Correct: 248
+- Correct: 245
 - Wrong: 9
-- Missing: 1
+- Missing: 4
 - Extra: 0
 - Paired absent: 3
 - Scored denominator: 258
-- Pooled score: **96.12%**
-- Observed run range: **95.35%–96.51%**
+- Pooled score: **94.96%**
+- Observed run range: **94.19%–96.51%**
 - Total API calls: 30
 
 The pooled score is calculated across all three runs, excluding paired-absent values.
 
 ## Per-field Evaluation
 
-| Field | Correct | Wrong | Missing | Paired absent | Denominator | Score |
-|---|---:|---:|---:|---:|---:|---:|
-| receipt_date | 30 | 0 | 0 | 0 | 30 | 100.00% |
-| reporter_type | 30 | 0 | 0 | 0 | 30 | 100.00% |
-| patient_age | 24 | 3 | 0 | 3 | 27 | 88.89% |
-| term | 57 | 0 | 0 | 0 | 57 | 100.00% |
-| serious | 56 | 0 | 1 | 0 | 57 | 98.25% |
-| onset_date | 51 | 6 | 0 | 0 | 57 | 89.47% |
+| Field | Correct | Wrong | Missing | Extra | Paired absent | Denominator | Score |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| receipt_date | 30 | 0 | 0 | 0 | 0 | 30 | 100.00% |
+| reporter_type | 30 | 0 | 0 | 0 | 0 | 30 | 100.00% |
+| patient_age | 24 | 3 | 0 | 0 | 3 | 27 | 88.89% |
+| term | 57 | 0 | 0 | 0 | 0 | 57 | 100.00% |
+| serious | 53 | 0 | 4 | 0 | 0 | 57 | 92.98% |
+| onset_date | 51 | 6 | 0 | 0 | 0 | 57 | 89.47% |
 
 ## High-confidence Wrong Predictions
 
@@ -59,9 +59,10 @@ This demonstrates that high confidence is not a guarantee of correctness.
 
 ## Missing Values
 
-- One missing value was recorded in the latest three-run evaluation.
-- The `serious` field recorded 56 correct and 1 missing prediction across 57 scored comparisons.
-- The latest aggregate results do not identify the report associated with this remaining missing value. Refer to the latest per-report JSON evidence for its exact location.
+- Four missing values were recorded in the latest three-run evaluation.
+- All four were in the `serious` field.
+- The aggregate results show 53 correct and 4 missing predictions across 57 scored comparisons.
+- Refer to the latest per-report JSON evidence for the individual report locations.
 
 ## Paired-absent Behavior
 
@@ -73,7 +74,7 @@ This demonstrates that high confidence is not a guarantee of correctness.
 
 The proposed release threshold is **94% pooled accuracy** across the three runs.
 
-- Observed pooled score: 96.12%.
+- Observed pooled score: 94.96%.
 - Release threshold: 94.00%.
 - Release gate: PASSED.
 
@@ -81,7 +82,7 @@ Low-confidence predictions should be routed for human review.
 
 A High-confidence-only policy is insufficient: doc-05, doc-08 and doc-09 contain incorrect High-confidence predictions.
 
-The release gate passing does not mean all fields are equally reliable. Patient age and onset date remain weaker fields and warrant targeted validation and additional regression coverage.
+The release gate passing does not mean all fields are equally reliable. Patient age, seriousness and onset date remain weaker fields and warrant targeted validation and additional regression coverage.
 
 ## Evidence
 
@@ -91,7 +92,6 @@ The release gate passing does not mean all fields are equally reliable. Patient 
 - `overall-summary.json`
 - `evaluation-status.json`
 - Per-report JSON outputs under the three run directories.
-- Scoring tests under `tests/evaluation/`.
 
 The latest evaluation status confirms all 30 reports completed, all three runs completed, the release gate passed, and no evaluation error was recorded.
 
