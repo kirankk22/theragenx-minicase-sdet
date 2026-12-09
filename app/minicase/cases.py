@@ -128,15 +128,39 @@ def create_from_extraction(conn: sqlite3.Connection, extraction: dict) -> str:
     fields = extraction.get("fields")
     if not isinstance(fields, dict):
         raise ApiError(422, "extraction.fields is required", "extraction.fields")
+
     scalar_names = ("receipt_date", "reporter_type", "patient_age")
     confidence = {name: _confidence(fields.get(name)) for name in scalar_names}
+
+    receipt_date = _to_date(_plain(fields.get("receipt_date")))
+    reporter_field = fields.get("reporter_type") or {}
+    reporter_type = reporter_field.get("value")
+
+    if reporter_type is None and reporter_field.get("label"):
+        reporter_type = catalog.id_for(
+            "reporter_types",
+            reporter_field["label"]
+        )
+
+    patient_age = _plain(fields.get("patient_age"))
+
+    errors = validation.check_case(
+        receipt_date,
+        reporter_type,
+        patient_age
+    )
+
+    if errors:
+        raise FieldErrors(errors)
+
     case_id = _insert_case(
         conn,
-        _plain(fields.get("receipt_date")),
-        _plain(fields.get("reporter_type")),
-        _plain(fields.get("patient_age")),
+        _iso(receipt_date),
+        str(reporter_type) if reporter_type is not None else None,
+        patient_age,
         confidence,
     )
+
     for ev in fields.get("events") or []:
         _insert_event(
             conn,
@@ -146,6 +170,7 @@ def create_from_extraction(conn: sqlite3.Connection, extraction: dict) -> str:
             _plain(ev.get("onset_date")),
             {name: _confidence(ev.get(name)) for name in ("term", "serious", "onset_date")},
         )
+
     return case_id
 
 
