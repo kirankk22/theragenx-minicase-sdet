@@ -3,6 +3,7 @@ import json
 import os
 import sys
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
@@ -20,16 +21,22 @@ TOKEN = "reviewer-token-7f3a"
 DOCUMENTS = Path("documents")
 EXPECTED = Path("expected")
 OUTPUT = Path("evidence/extractor")
+STATUS_PATH = OUTPUT / "evaluation-status.json"
 
 RUNS = 3
 REPORTS_PER_RUN = 10
+TOTAL_REPORTS = RUNS * REPORTS_PER_RUN
 TIMEOUT = 60
 
-# Proposed release threshold, based on the previously observed
-# minimum individual run score of 94.19%.
 RELEASE_THRESHOLD = 0.94
 
 ALL_FIELDS = (*SCALAR_FIELDS, *EVENT_FIELDS)
+
+STATUS = {}
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat()
 
 
 def save_json(path, data):
@@ -38,6 +45,10 @@ def save_json(path, data):
         json.dumps(data, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+
+
+def save_status():
+    save_json(STATUS_PATH, STATUS)
 
 
 def new_counts():
@@ -95,8 +106,16 @@ def evaluate_run(run_number):
     all_high_confidence_issues = []
     reports = []
 
+    STATUS["current_run"] = run_number
+    STATUS["completed_reports_in_current_run"] = 0
+    STATUS["current_report"] = None
+    save_status()
+
     for index in range(1, REPORTS_PER_RUN + 1):
         report_name = f"doc-{index:02d}"
+
+        STATUS["current_report"] = report_name
+        save_status()
 
         document_path = DOCUMENTS / f"{report_name}.txt"
         expected_path = EXPECTED / f"{report_name}.json"
@@ -163,6 +182,11 @@ def evaluate_run(run_number):
 
         reports.append(report_name)
 
+        STATUS["completed_reports"] += 1
+        STATUS["completed_reports_in_current_run"] = len(reports)
+        STATUS["current_report"] = None
+        save_status()
+
         print(
             f"Run {run_number}/{RUNS} | {report_name} | "
             f"score={result['score']:.4%} | "
@@ -190,6 +214,11 @@ def evaluate_run(run_number):
         summary,
     )
 
+    STATUS["completed_runs"] = run_number
+    STATUS["completed_reports_in_current_run"] = REPORTS_PER_RUN
+    STATUS["current_report"] = None
+    save_status()
+
     print(f"\nRUN {run_number} SUMMARY")
     print(json.dumps(summary, indent=2))
 
@@ -199,9 +228,28 @@ def evaluate_run(run_number):
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
+    STATUS.clear()
+    STATUS.update({
+        "status": "running",
+        "started_at": utc_now(),
+        "finished_at": None,
+        "base_url": BASE_URL,
+        "total_runs": RUNS,
+        "reports_per_run": REPORTS_PER_RUN,
+        "total_reports": TOTAL_REPORTS,
+        "completed_runs": 0,
+        "completed_reports": 0,
+        "completed_reports_in_current_run": 0,
+        "current_run": None,
+        "current_report": None,
+        "release_threshold": RELEASE_THRESHOLD,
+        "release_gate": None,
+        "error": None,
+    })
+    save_status()
+
     summaries = []
 
-    # Aggregate counters across all three runs.
     overall_totals = defaultdict(int)
     overall_field_totals = {
         field: new_counts()
@@ -270,15 +318,27 @@ def main():
         final_summary,
     )
 
-    print("\n========== OVERALL EXTRACTOR EVALUATION ==========")
-    print(json.dumps(final_summary, indent=2))
-    print(f"\nEvidence saved under: {OUTPUT}")
+    STATUS["release_gate"] = {
+        "passed": release_gate_passed,
+        "score": overall_score,
+        "threshold": RELEASE_THRESHOLD,
+    }
 
     if not release_gate_passed:
         raise RuntimeError(
             f"Release gate FAILED: pooled score "
             f"{overall_score} is below threshold {RELEASE_THRESHOLD}"
         )
+
+    STATUS["status"] = "completed"
+    STATUS["finished_at"] = utc_now()
+    STATUS["current_run"] = None
+    STATUS["current_report"] = None
+    save_status()
+
+    print("\n========== OVERALL EXTRACTOR EVALUATION ==========")
+    print(json.dumps(final_summary, indent=2))
+    print(f"\nEvidence saved under: {OUTPUT}")
 
     print(
         f"\nRELEASE GATE PASSED: "
@@ -290,5 +350,17 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
+        STATUS["status"] = "failed"
+        STATUS["finished_at"] = utc_now()
+        STATUS["error"] = str(exc)
+
+        try:
+            save_status()
+        except Exception as status_error:
+            print(
+                f"Could not save evaluation status: {status_error}",
+                file=sys.stderr,
+            )
+
         print(f"EVALUATION FAILED: {exc}", file=sys.stderr)
         sys.exit(1)

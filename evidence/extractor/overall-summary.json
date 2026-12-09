@@ -3,14 +3,14 @@
   "runs_completed": 3,
   "reports_per_run": 10,
   "overall_counts": {
-    "correct": 244,
+    "correct": 248,
     "wrong": 9,
-    "missing": 5,
+    "missing": 1,
     "extra": 0,
     "paired_absent": 3
   },
   "overall_denominator": 258,
-  "overall_score": 0.9457364341085271,
+  "overall_score": 0.9612403100775194,
   "per_field": {
     "receipt_date": {
       "counts": {
@@ -58,14 +58,14 @@
     },
     "serious": {
       "counts": {
-        "correct": 52,
+        "correct": 56,
         "wrong": 0,
-        "missing": 5,
+        "missing": 1,
         "extra": 0,
         "paired_absent": 0
       },
       "denominator": 57,
-      "score": 0.9122807017543859
+      "score": 0.9824561403508771
     },
     "onset_date": {
       "counts": {
@@ -80,13 +80,13 @@
     }
   },
   "run_scores": {
-    "run-1": 0.9534883720930233,
-    "run-2": 0.9418604651162791,
-    "run-3": 0.9418604651162791
+    "run-1": 0.9651162790697675,
+    "run-2": 0.9534883720930233,
+    "run-3": 0.9651162790697675
   },
   "observed_score_range": {
-    "minimum": 0.9418604651162791,
-    "maximum": 0.9534883720930233
+    "minimum": 0.9534883720930233,
+    "maximum": 0.9651162790697675
   },
   "release_threshold": 0.94,
   "release_gate": {

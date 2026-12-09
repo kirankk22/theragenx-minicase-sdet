@@ -43,15 +43,15 @@
       "events": [
         {
           "term": {
-            "value": "Fever",
+            "value": "Low blood pressure",
             "confidence": "High"
           },
           "serious": {
-            "value": false,
+            "value": true,
             "confidence": "High"
           },
           "onset_date": {
-            "value": "2026-03-01",
+            "value": "2026-03-02",
             "confidence": "High"
           }
         },
@@ -71,15 +71,15 @@
         },
         {
           "term": {
-            "value": "Low blood pressure",
+            "value": "Fever",
             "confidence": "High"
           },
           "serious": {
-            "value": true,
+            "value": false,
             "confidence": "High"
           },
           "onset_date": {
-            "value": "2026-03-02",
+            "value": "2026-03-01",
             "confidence": "High"
           }
         }

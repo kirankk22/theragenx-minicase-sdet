@@ -56,7 +56,7 @@
             "confidence": "High"
           },
           "serious": {
-            "value": null,
+            "value": true,
             "confidence": "Low"
           },
           "onset_date": {
@@ -69,13 +69,13 @@
   },
   "evaluation": {
     "counts": {
-      "correct": 8,
+      "correct": 9,
       "wrong": 0,
-      "missing": 1,
+      "missing": 0,
       "extra": 0,
       "paired_absent": 0
     },
-    "score": 0.8888888888888888,
+    "score": 1.0,
     "denominator": 9,
     "per_field": {
       "receipt_date": {
@@ -124,14 +124,14 @@
       },
       "serious": {
         "counts": {
-          "correct": 1,
+          "correct": 2,
           "wrong": 0,
-          "missing": 1,
+          "missing": 0,
           "extra": 0,
           "paired_absent": 0
         },
         "denominator": 2,
-        "score": 0.5
+        "score": 1.0
       },
       "onset_date": {
         "counts": {

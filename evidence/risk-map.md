@@ -1,21 +1,20 @@
-
 # MiniCase Risk Map
 
-The following are the four highest risks identified through API tests,
-browser workflow tests, scoring tests and the 30-call extractor evaluation.
+The following are the four highest risks identified through API tests, browser workflow tests, scoring tests and the 30-call extractor evaluation.
 
 ## Risk 1 — Incorrect event onset dates with High confidence
 
 - Requirement: Extracted event values must be compared field by field against expected report data. High-confidence incorrect predictions must be identified and reported.
-- Test ID: `test_missing_wrong_extra_and_high_confidence_issue`
+- Test ID: `test_high_confidence_wrong_event_date_and_missing_seriousness`
 - Test level: Evaluation / scoring test, supported by real API extractor evaluation.
 - Evidence: `evidence/extractor/run-1-summary.json`, `run-2-summary.json`, `run-3-summary.json`.
 - Risk level: High.
 - Observed result: doc-05 and doc-08 produced incorrect onset dates with High confidence in all three runs.
 - Impact: Incorrect dates could be accepted as reliable clinical information.
-- Automated assertion coverage: Included in the 15 assertion statements in `tests/evaluation/test_scoring.py`. This is a file-level count, not a risk-specific count.
-- Result: Scoring tests passed; the real extractor evaluation exposed the repeated errors.
-- Gap / next assertion: Add a release policy that blocks or requires review when a High-confidence prediction differs from expected data. The current pooled accuracy gate alone does not prevent these errors.
+- Automated assertion coverage: The scoring test verifies that incorrect High-confidence event dates are identified.
+- Regression result: The scoring test passed. The real extractor evaluation exposed the repeated prediction errors.
+- Remaining gap: The current pooled accuracy gate does not independently block every High-confidence incorrect prediction.
+- Next assertion: Add a release-policy test that requires review or blocks release when a High-confidence prediction differs from its expected value.
 
 ## Risk 2 — Patient age zero incorrectly extracted
 
@@ -26,22 +25,24 @@ browser workflow tests, scoring tests and the 30-call extractor evaluation.
 - Risk level: High.
 - Observed result: doc-09 expected patient_age 0 but the extractor returned 8 with High confidence in all three runs.
 - Impact: Incorrect patient demographic information may be stored or used during review.
-- Automated assertion coverage: Included in the 15 assertion statements in `tests/evaluation/test_scoring.py`. This is a file-level count, not a risk-specific count.
-- Result: Scoring tests passed; the evaluator correctly counted the observed mismatch.
-- Gap / next assertion: Add a dedicated regression case for an extracted patient age of zero and flag the observed High-confidence mismatch.
+- Automated assertion coverage: The scoring test covers false, zero, null and correct-value comparisons.
+- Regression result: The scoring test passed. The real extractor evaluation correctly counted the observed mismatch.
+- Remaining gap: The observed doc-09 mismatch needs an explicit release-policy assertion.
+- Next assertion: Add a targeted regression fixture for expected age zero versus predicted age eight with High confidence.
 
 ## Risk 3 — Event seriousness missing
 
 - Requirement: Extracted event fields must preserve expected Boolean values, including true and false, and missing values must be counted.
-- Test ID: `test_missing_wrong_extra_and_high_confidence_issue`
+- Test ID: `test_high_confidence_wrong_event_date_and_missing_seriousness`
 - Test level: Evaluation / scoring test, supported by real API extractor evaluation.
 - Evidence: `evidence/extractor/run-1-summary.json`, `run-2-summary.json`, `run-3-summary.json`.
 - Risk level: High.
-- Observed result: doc-03 returned null instead of true for Shortness of breath seriousness in all three runs. doc-07 returned null instead of true in runs 2 and 3. Both predictions had Low confidence.
+- Observed result: The latest three-run evaluation recorded one missing `serious` prediction across 57 scored comparisons. The latest aggregate summary does not identify the report associated with this missing value.
 - Impact: Serious events may be represented without their seriousness flag.
-- Automated assertion coverage: Included in the 15 assertion statements in `tests/evaluation/test_scoring.py`. This is a file-level count, not a risk-specific count.
-- Result: Scoring tests passed; the evaluation recorded five missing seriousness values.
-- Gap / next assertion: Add explicit regression cases for expected serious=true values and route missing or Low-confidence seriousness predictions for human review.
+- Automated assertion coverage: The scoring test covers missing event-field values and their scoring treatment.
+- Regression result: The scoring test passed. The real evaluation recorded one missing seriousness value.
+- Remaining gap: Missing seriousness values need a clear review policy.
+- Next assertion: Add a policy test requiring human review when an expected serious event has a missing seriousness prediction.
 
 ## Risk 4 — Combined scalar and event update persistence
 
@@ -50,10 +51,12 @@ browser workflow tests, scoring tests and the 30-call extractor evaluation.
 - Test level: Browser UI / end-to-end integration test, with API persistence verification.
 - Evidence: `tests/ui/test_reviewer_workflow.py` and `evidence/defect-evidence.md`.
 - Risk level: High.
-- Observed result: The original implementation did not persist patient_age when scalar changes were submitted together with event changes. The defect was fixed and the workflow verified with an API read and browser reload.
-- Automated assertion coverage: 12 assertion statements in `tests/ui/test_reviewer_workflow.py`. This is a file-level count, not a risk-specific count.
-- Result: Browser workflow regression test passed.
-- Gap / next assertion: Keep the combined scalar/event update and reload workflow as a required regression test.
+- Observed result: The original implementation did not persist patient_age when scalar changes were submitted together with event changes. The defect was fixed.
+- Automated assertion coverage: The browser test verifies the updated scalar value, event deletion, event addition, independent API response and browser reload.
+- Regression result: Browser workflow regression test passed.
+- Additional persistence evidence: A separate read-only SQLite query confirmed that the database stored patient_age 55 for case MC-0001, matching the API response.
+- Remaining gap: Keep the combined scalar/event update and reload workflow as a required regression test.
+- Next assertion: Retain the independent database/API comparison in the automated persistence suite.
 
 ## Automated Test Coverage Summary
 
@@ -61,27 +64,84 @@ The full regression command was:
 
 `python -m pytest tests/api tests/ui tests/evaluation -v`
 
-Observed result: **13 passed, 0 failed**.
+Observed result: **15 passed, 0 failed**.
 
-| Test level | Test files | Assert statements in source | Test result |
-|---|---:|---:|---|
-| API | 5 | 50 | Passed |
-| Browser UI | 1 | 12 | Passed |
-| Evaluation / scoring | 1 | 15 | Passed |
-| Total | 7 | 77 | 13 test functions passed |
+| Test level | Test files | Test result |
+|---|---:|---|
+| API | 5 | Passed |
+| Browser UI | 1 | Passed |
+| Evaluation / scoring | 1 | Passed |
+| Total | 7 | 15 test functions passed |
 
-Assertion counts are source-level counts obtained by searching for Python `assert` statements. They are not presented as an exact count of individually executed assertions.
+### Risk coverage and pass status
+
+- Highest risks identified: 4.
+- Risks linked to automated test assertions: 4 of 4.
+- Distinct regression test functions linked to these risks: 3.
+- Corresponding regression test functions passed: 3 of 3.
+- Browser persistence workflow: passed.
+- Evaluation scoring tests: 5 passed.
+- Real extractor evaluation: completed across 30 API calls, 10 reports and three runs.
+
+**Important distinction:** Passing the scoring tests means the scoring logic correctly identifies the supplied wrong, missing and High-confidence values. It does not mean the real extractor is free of those errors. The extractor findings remain actual observed quality risks.
+
+## Latest Extractor Evaluation Findings
+
+The latest completed evaluation recorded:
+
+- Run 1: 96.51%.
+- Run 2: 95.35%.
+- Run 3: 96.51%.
+- Observed range: 95.35%–96.51%.
+- Pooled overall score: 96.12%.
+- Counts: 248 correct, 9 wrong, 1 missing and 0 extra.
+- Paired absent values: 3.
+- Scored denominator: 258.
+- Proposed release threshold: 94%.
+- Release gate: Passed.
+
+The evaluation status manifest confirms:
+- Status: completed.
+- Reports completed: 30/30.
+- Runs completed: 3/3.
+- Release gate: passed.
+- Error: null.
+
+The release gate passing does not eliminate the High-confidence prediction risks described above.
+
+## Defect Reproduction and Fix Evidence
+
+The patient-age extraction validation defect was reproduced against the untouched starter:
+
+- Baseline commit: `f281af2`.
+- Input: patient_age 121.
+- Expected response: HTTP 422.
+- Actual response: HTTP 201.
+- Actual returned patient_age: 121.
+- Automated baseline regression test: 1 failed, as expected.
+
+The same regression test was run against the fixed implementation:
+
+- Fixed implementation under test: submitted commit `713c640`.
+- Expected response: HTTP 422.
+- Actual response: HTTP 422.
+- Automated regression test: 1 passed.
+
+This provides before-and-after automated evidence for the age-validation fix.
 
 ## Coverage and Remaining Gaps
 
 - API and browser tests verify creation, validation, authorization, editing, event changes and persistence.
 - OpenAPI response schemas are validated against the supplied specification.
-- SQLite was inspected in read-only mode and compared with a fresh API read.
+- SQLite was independently inspected in read-only mode and compared with the API response.
 - Extractor evaluation executed 30 real API calls across 10 reports and three runs.
 - The largest remaining quality gap is the extractor's incorrect High-confidence predictions.
-- Patient age, seriousness and onset-date fields warrant additional targeted regression coverage.
-- The extractor implementation is treated as fixed for this assignment. The evaluation records its observed behavior rather than silently changing its output.
+- Patient age, seriousness and onset-date fields warrant additional targeted release-policy assertions.
+- The extractor implementation is treated as fixed for this assessment. The evaluation records its observed behavior rather than silently changing its output.
 
-## Next Check to Add First
+## Next Checks to Add
 
-Add a regression assertion that rejects or flags any High-confidence extracted value that differs from the expected value, beginning with the observed onset-date mismatches and patient-age mismatch.
+1. Add a release-policy assertion for High-confidence incorrect onset dates.
+2. Add a targeted assertion for the doc-09 patient-age mismatch.
+3. Add a review-policy assertion for missing seriousness values.
+4. Keep independent database/API persistence verification in the regression suite.

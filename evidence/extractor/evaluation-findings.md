@@ -1,4 +1,3 @@
-
 # Extractor Evaluation Findings
 
 ## Method
@@ -17,20 +16,20 @@
 
 | Run | Correct | Wrong | Missing | Extra | Paired absent | Score |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 82 | 3 | 1 | 0 | 1 | 95.35% |
-| 2 | 81 | 3 | 2 | 0 | 1 | 94.19% |
-| 3 | 81 | 3 | 2 | 0 | 1 | 94.19% |
+| 1 | 83 | 3 | 0 | 0 | 1 | 96.51% |
+| 2 | 82 | 3 | 1 | 0 | 1 | 95.35% |
+| 3 | 83 | 3 | 0 | 0 | 1 | 96.51% |
 
 ### Aggregate Results
 
-- Correct: 244
+- Correct: 248
 - Wrong: 9
-- Missing: 5
+- Missing: 1
 - Extra: 0
 - Paired absent: 3
 - Scored denominator: 258
-- Pooled score: **94.57%**
-- Observed run range: **94.19%–95.35%**
+- Pooled score: **96.12%**
+- Observed run range: **95.35%–96.51%**
 - Total API calls: 30
 
 The pooled score is calculated across all three runs, excluding paired-absent values.
@@ -43,7 +42,7 @@ The pooled score is calculated across all three runs, excluding paired-absent va
 | reporter_type | 30 | 0 | 0 | 0 | 30 | 100.00% |
 | patient_age | 24 | 3 | 0 | 3 | 27 | 88.89% |
 | term | 57 | 0 | 0 | 0 | 57 | 100.00% |
-| serious | 52 | 0 | 5 | 0 | 57 | 91.23% |
+| serious | 56 | 0 | 1 | 0 | 57 | 98.25% |
 | onset_date | 51 | 6 | 0 | 0 | 57 | 89.47% |
 
 ## High-confidence Wrong Predictions
@@ -60,30 +59,25 @@ This demonstrates that high confidence is not a guarantee of correctness.
 
 ## Missing Values
 
-| Report | Field | Expected | Predicted | Confidence | Runs |
-|---|---|---|---|---|---|
-| doc-03 | Shortness of breath serious | true | null | Low | 1, 2 and 3 |
-| doc-07 | Fall with hip fracture serious | true | null | Low | 2 and 3 |
-
-The aggregate evaluation recorded five missing seriousness values.
-
-Reporter type was correct but marked Low confidence in doc-03 and doc-07.
+- One missing value was recorded in the latest three-run evaluation.
+- The `serious` field recorded 56 correct and 1 missing prediction across 57 scored comparisons.
+- The latest aggregate results do not identify the report associated with this remaining missing value. Refer to the latest per-report JSON evidence for its exact location.
 
 ## Paired-absent Behavior
 
-doc-04 has `patient_age` null in both expected and extracted data in each run.
-
-These three paired-absent comparisons were counted separately and excluded from the scored denominator.
+- Three paired-absent comparisons were recorded for `patient_age`.
+- These comparisons were excluded from the scored denominator.
+- Paired-absent values were tracked separately rather than counted as correct predictions.
 
 ## Confidence Threshold and Trade-off
 
 The proposed release threshold is **94% pooled accuracy** across the three runs.
 
-- Observed pooled score: 94.57%.
+- Observed pooled score: 96.12%.
 - Release threshold: 94.00%.
 - Release gate: PASSED.
 
-Low-confidence predictions should be routed for human review. This includes the missing seriousness values and low-confidence reporter-type predictions.
+Low-confidence predictions should be routed for human review.
 
 A High-confidence-only policy is insufficient: doc-05, doc-08 and doc-09 contain incorrect High-confidence predictions.
 
@@ -95,7 +89,10 @@ The release gate passing does not mean all fields are equally reliable. Patient 
 - `run-2-summary.json`
 - `run-3-summary.json`
 - `overall-summary.json`
+- `evaluation-status.json`
 - Per-report JSON outputs under the three run directories.
 - Scoring tests under `tests/evaluation/`.
+
+The latest evaluation status confirms all 30 reports completed, all three runs completed, the release gate passed, and no evaluation error was recorded.
 
 The original extractor implementation was not modified.

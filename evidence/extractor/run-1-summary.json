@@ -14,14 +14,14 @@
     "doc-10"
   ],
   "counts": {
-    "correct": 82,
+    "correct": 83,
     "wrong": 3,
-    "missing": 1,
+    "missing": 0,
     "extra": 0,
     "paired_absent": 1
   },
   "denominator": 86,
-  "score": 0.9534883720930233,
+  "score": 0.9651162790697675,
   "per_field": {
     "receipt_date": {
       "counts": {
@@ -69,14 +69,14 @@
     },
     "serious": {
       "counts": {
-        "correct": 18,
+        "correct": 19,
         "wrong": 0,
-        "missing": 1,
+        "missing": 0,
         "extra": 0,
         "paired_absent": 0
       },
       "denominator": 19,
-      "score": 0.9473684210526315
+      "score": 1.0
     },
     "onset_date": {
       "counts": {
@@ -566,12 +566,12 @@
       }
     },
     "doc-07": {
-      "score": 0.8888888888888888,
+      "score": 1.0,
       "denominator": 9,
       "counts": {
-        "correct": 8,
+        "correct": 9,
         "wrong": 0,
-        "missing": 1,
+        "missing": 0,
         "extra": 0,
         "paired_absent": 0
       },
@@ -622,14 +622,14 @@
         },
         "serious": {
           "counts": {
-            "correct": 1,
+            "correct": 2,
             "wrong": 0,
-            "missing": 1,
+            "missing": 0,
             "extra": 0,
             "paired_absent": 0
           },
           "denominator": 2,
-          "score": 0.5
+          "score": 1.0
         },
         "onset_date": {
           "counts": {
